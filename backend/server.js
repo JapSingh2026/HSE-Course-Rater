@@ -8,9 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 5005;
 const SECRET = process.env.JWT_SECRET || "devsecretkey";
 
-// --------------------
-// CORS Middleware
-// --------------------
+
 app.use((req, res, next) => {
     const origin = req.headers.origin;
     if (origin === "http://localhost:5173" || origin === "http://127.0.0.1:5173") {
@@ -25,15 +23,12 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
-// --------------------
-// Data storage (in-memory for demo)
-// --------------------
+
+// Data storage 
 const users = [];
 const favorites = [];
 
-// --------------------
-// Auth Middleware
-// --------------------
+
 function authenticateToken(req, res, next) {
     const authHeader = req.headers["authorization"];
     const token = authHeader && authHeader.split(" ")[1];
@@ -46,9 +41,8 @@ function authenticateToken(req, res, next) {
     });
 }
 
-// --------------------
-// AUTH ROUTES
-// --------------------
+
+// Authorized routes
 app.post("/api/signup", async (req, res) => {
     const { username, email, password } = req.body;
     const existingUser = users.find(u => u.email === email);
@@ -70,9 +64,9 @@ app.post("/api/login", async (req, res) => {
     res.json({ token, username: user.username });
 });
 
-// --------------------
-// FAVORITES ROUTES
-// --------------------
+
+// Favorite routes
+
 
 // GET all favorites
 app.get("/api/favorites", authenticateToken, (req, res) => {
@@ -102,7 +96,7 @@ app.post("/api/favorites", authenticateToken, (req, res) => {
     res.json(course);
 });
 
-// DELETE a favorite (IMPORTANT: You need this for the heart to un-fill!)
+// DELETE a favorite 
 app.delete("/api/favorites/:id", authenticateToken, (req, res) => {
     const courseId = req.params.id;
 
