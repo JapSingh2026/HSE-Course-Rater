@@ -21,7 +21,7 @@ export default function SearchForm({ selectedGenre, setSelectedGenre, handleSear
             >
                 <option value="">--Choose a genre--</option>
                 <option value="MATHEMATICS">MATHEMATICS</option>
-                <option value="PE & HEALTH">PE & HEALTH</option>
+                <option value="PE and HEALTH">PE and HEALTH</option>
                 <option value="SCIENCE">SCIENCE</option>
                 <option value="PERFORMING ARTS">PERFORMING ARTS</option>
                 <option value="VISUAL ARTS">VISUAL ARTS</option>
@@ -29,7 +29,7 @@ export default function SearchForm({ selectedGenre, setSelectedGenre, handleSear
                 <option value="WORLD LANGUAGES">WORLD LANGUAGES</option>
                 <option value="MULTIDISCIPLINARY">MULTIDISCIPLINARY</option>
                 <option value="ENGLISH/LANGUAGE ARTS">ENGLISH/LANGUAGE ARTS</option>
-                <option value="MEDIA ARTS & COMMUNICATIONS">MEDIA ARTS & COMMUNICATIONS</option>
+                <option value="MEDIA ARTS and COMMUNICATIONS">MEDIA ARTS and COMMUNICATIONS</option>
                 <option value="COMPUTER SCIENCE">COMPUTER SCIENCE</option>
                 <option value="AGRICULTURE">AGRICULTURE</option>
                 <option value="FAMILY AND CONSUMER SCIENCE">FAMILY AND CONSUMER SCIENCE</option>

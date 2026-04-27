@@ -1,35 +1,69 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
+// Pages
 import Home from "./pages/Home";
 import Courses from "./pages/Courses";
+import CourseDetails from "./pages/CourseDetails";
+import Login from "./pages/Login";
+import Signup from "./pages/SignUp";
+import Favorites from "./pages/Favorites";
+
+// Components
 import Navbar from "./components/Navbar";
 
-import ReviewForm from "./pages/ReviewForm";
-import Reviews from "./pages/Reviews";
-
-// Main application router
 export default function App() {
+    // Check for token to continue login state in between refreshes
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        !!localStorage.getItem("token")
+    );
+
     return (
         <Router>
-            {/* Navbar stays visible across all pages */}
-            <Navbar />
+            {/*  Navbar only renders if the user is logged in */}
+            {isAuthenticated && <Navbar setIsAuthenticated={setIsAuthenticated} />}
 
-            {/* All routes in the app */}
             <Routes>
 
-                {/* Home page */}
-                <Route path="/" element={<Home />} />
+                <Route path="/signup" element={<Signup />} />
+                <Route
+                    path="/login"
+                    element={<Login setIsAuthenticated={setIsAuthenticated} />}
+                />
 
-                {/* Courses page */}
-                <Route path="/courses" element={<Courses />} />
 
-                {/* Review form page */}
-                <Route path="/review" element={<ReviewForm />} />
+                {/* Home Page that contains search and popular courses) */}
+                <Route
+                    path="/"
+                    element={isAuthenticated ? <Home /> : <Navigate to="/login" />}
+                />
 
-                {/* Page showing submitted reviews */}
-                <Route path="/reviews" element={<Reviews />} />
+                {/* All Courses Grid / Search Results Page */}
+                <Route
+                    path="/courses"
+                    element={isAuthenticated ? <Courses /> : <Navigate to="/login" />}
+                />
 
+                {/* Dynamic Course Detail Page 
+                    This handles clicks from BOTH 'Courses' and 'PopCourses' via the :id param 
+                */}
+                <Route
+                    path="/course/:id"
+                    element={isAuthenticated ? <CourseDetails /> : <Navigate to="/login" />}
+                />
+
+                {/* User Favorites Page */}
+                <Route
+                    path="/favorites"
+                    element={isAuthenticated ? <Favorites /> : <Navigate to="/login" />}
+                />
+
+
+                {/* Redirects any invalid URL to Home (if logged in) or Login */}
+                <Route
+                    path="*"
+                    element={<Navigate to={isAuthenticated ? "/" : "/login"} />}
+                />
             </Routes>
         </Router>
     );
